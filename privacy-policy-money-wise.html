@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Money Wise</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal-deep:   #0d2e2e;
+      --teal-mid:    #134040;
+      --teal-light:  #1e5f5f;
+      --gold:        #c9a84c;
+      --gold-light:  #e8c97e;
+      --cream:       #f7f3eb;
+      --text-muted:  #8fafaf;
+      --border:      rgba(201,168,76,.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--teal-deep);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .4;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--border);
+      padding: 1.4rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      background: rgba(13,46,46,.7);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo-mark {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      letter-spacing: .02em;
+    }
+
+    .logo-text span { color: var(--cream); font-style: italic; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 2rem 3rem;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: .3rem 1rem;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      background: rgba(201,168,76,.07);
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-meta {
+      font-size: .85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .hero-meta span::before {
+      content: '•';
+      margin-right: .5rem;
+      color: var(--gold);
+    }
+
+    /* ── Layout ── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: rgba(19,64,64,.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 3rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .toc-title {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .toc ol {
+      padding-left: 1.25rem;
+      display: grid;
+      gap: .35rem;
+    }
+
+    .toc a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: .9rem;
+      transition: color .2s;
+    }
+
+    .toc a:hover { color: var(--gold-light); }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(201,168,76,.12);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+    }
+
+    p, li {
+      color: #c8dede;
+      font-size: .95rem;
+    }
+
+    ul, ol {
+      padding-left: 1.4rem;
+      display: grid;
+      gap: .5rem;
+    }
+
+    /* ── Highlight box ── */
+    .highlight-box {
+      background: rgba(201,168,76,.07);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-size: .9rem;
+      color: #d4e8e8;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(19,64,64,.9), rgba(30,95,95,.6));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .contact-card h2 {
+      margin-bottom: .75rem;
+    }
+
+    .contact-card p {
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-link {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--teal-deep);
+      font-weight: 600;
+      font-size: .9rem;
+      padding: .65rem 1.75rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+
+    .contact-link:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── Fade-in animation ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero, .toc, section {
+      animation: fadeUp .55s ease both;
+    }
+
+    section:nth-child(1)  { animation-delay: .05s; }
+    section:nth-child(2)  { animation-delay: .1s; }
+    section:nth-child(3)  { animation-delay: .15s; }
+    section:nth-child(4)  { animation-delay: .2s; }
+    section:nth-child(5)  { animation-delay: .25s; }
+    section:nth-child(6)  { animation-delay: .3s; }
+    section:nth-child(7)  { animation-delay: .35s; }
+    section:nth-child(8)  { animation-delay: .4s; }
+    section:nth-child(9)  { animation-delay: .45s; }
+
+    @media (max-width: 600px) {
+      header { padding: 1rem 1.25rem; }
+      .hero  { padding: 3rem 0 2rem; }
+      .page-wrap { padding: 0 1.25rem 4rem; }
+      .toc { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-mark">🐷</div>
+    <div class="logo-text">Money<span>Wise</span></div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-badge">Legal</div>
+    <h1>Política de <em>Privacidad</em></h1>
+    <div class="hero-meta">
+      <span>Versión 1.2</span>
+      <span>Efectiva desde el 1 de abril de 2025</span>
+      <span>Aurom Labs</span>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+
+    <nav class="toc">
+      <div class="toc-title">Contenido</div>
+      <ol>
+        <li><a href="#s1">Información que recopilamos</a></li>
+        <li><a href="#s2">Cómo usamos tu información</a></li>
+        <li><a href="#s3">Almacenamiento y seguridad</a></li>
+        <li><a href="#s4">Compartición de datos</a></li>
+        <li><a href="#s5">Tus derechos</a></li>
+        <li><a href="#s6">Pagos e in-app purchases</a></li>
+        <li><a href="#s7">Menores de edad</a></li>
+        <li><a href="#s8">Cambios a esta política</a></li>
+        <li><a href="#s9">Contacto</a></li>
+      </ol>
+    </nav>
+
+    <div class="highlight-box">
+      Al usar Money Wise, aceptas los términos descritos en esta política. Te recomendamos leerla completa. Tu privacidad es nuestra prioridad.
+    </div>
+
+    <!-- 1 -->
+    <section id="s1">
+      <div class="section-header">
+        <div class="section-icon">📥</div>
+        <h2>1. Información que recopilamos</h2>
+      </div>
+      <p>Money Wise recopila únicamente la información necesaria para brindarte el servicio:</p>
+      <ul>
+        <li><strong>Datos de cuenta:</strong> correo electrónico y nombre de usuario al registrarte (si usas autenticación con Firebase).</li>
+        <li><strong>Datos financieros:</strong> transacciones, categorías, montos y notas que ingresas voluntariamente en la app.</li>
+        <li><strong>Datos de uso:</strong> información técnica anónima para mejorar la experiencia (p. ej., versión de la app, sistema operativo).</li>
+        <li><strong>Datos de pago:</strong> procesados exclusivamente por Google Play Billing, MercadoPago o Lemon Squeezy según corresponda. No almacenamos datos de tarjetas.</li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 2 -->
+    <section id="s2">
+      <div class="section-header">
+        <div class="section-icon">⚙️</div>
+        <h2>2. Cómo usamos tu información</h2>
+      </div>
+      <p>Utilizamos tu información exclusivamente para:</p>
+      <ul>
+        <li>Proveer, mantener y mejorar las funcionalidades de Money Wise.</li>
+        <li>Sincronizar tus datos financieros entre dispositivos (si activas la nube).</li>
+        <li>Procesar y verificar tus compras in-app o suscripciones.</li>
+        <li>Enviarte comunicaciones relacionadas con el servicio (nunca spam publicitario de terceros).</li>
+        <li>Detectar y prevenir fraudes o usos no autorizados.</li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 3 -->
+    <section id="s3">
+      <div class="section-header">
+        <div class="section-icon">🔒</div>
+        <h2>3. Almacenamiento y seguridad</h2>
+      </div>
+      <p>
+        Tus datos se almacenan en Firebase (Google Cloud), protegidos con cifrado en tránsito (TLS) y en reposo. Implementamos reglas de seguridad de Firestore para garantizar que solo tú puedas acceder a tus propios datos.
+      </p>
+      <div class="highlight-box">
+        Ningún sistema de seguridad es 100 % infalible. Si sospechas de actividad no autorizada en tu cuenta, contáctanos de inmediato.
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 4 -->
+    <section id="s4">
+      <div class="section-header">
+        <div class="section-icon">🤝</div>
+        <h2>4. Compartición de datos</h2>
+      </div>
+      <p>No vendemos, alquilamos ni comercializamos tu información personal. Solo la compartimos con:</p>
+      <ul>
+        <li><strong>Firebase / Google:</strong> infraestructura de backend y autenticación.</li>
+        <li><strong>Proveedores de pago:</strong> Google Play, MercadoPago y Lemon Squeezy, cada uno bajo sus propias políticas de privacidad.</li>
+        <li><strong>Autoridades legales:</strong> únicamente si así lo exige la ley aplicable en Uruguay o internacionalmente.</li>
+      </ul>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 5 -->
+    <section id="s5">
+      <div class="section-header">
+        <div class="section-icon">⚖️</div>
+        <h2>5. Tus derechos</h2>
+      </div>
+      <p>Tienes derecho a:</p>
+      <ul>
+        <li><strong>Acceder</strong> a todos los datos personales que tenemos sobre ti.</li>
+        <li><strong>Rectificar</strong> información inexacta o incompleta.</li>
+        <li><strong>Eliminar</strong> tu cuenta y todos los datos asociados en cualquier momento.</li>
+        <li><strong>Portabilidad:</strong> solicitar una exportación de tus datos en formato legible.</li>
+        <li><strong>Oponerte</strong> a determinados usos de tu información.</li>
+      </ul>
+      <p>Para ejercer cualquiera de estos derechos, escríbenos a la dirección indicada al final.</p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 6 -->
+    <section id="s6">
+      <div class="section-header">
+        <div class="section-icon">💳</div>
+        <h2>6. Pagos e in-app purchases</h2>
+      </div>
+      <p>
+        Money Wise ofrece un plan <strong>Free</strong>, un plan <strong>Business</strong> y una licencia <strong>Lifetime</strong>. Las compras se realizan a través de las plataformas de pago correspondientes; nosotros únicamente recibimos confirmación del estado de la compra (éxito/fallo) y no manejamos datos de tarjetas ni cuentas bancarias.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 7 -->
+    <section id="s7">
+      <div class="section-header">
+        <div class="section-icon">🧒</div>
+        <h2>7. Menores de edad</h2>
+      </div>
+      <p>
+        Money Wise no está dirigida a menores de 13 años. No recopilamos intencionalmente información de menores. Si eres padre/tutor y crees que tu hijo nos ha proporcionado datos, contáctanos para eliminarlos.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 8 -->
+    <section id="s8">
+      <div class="section-header">
+        <div class="section-icon">🔄</div>
+        <h2>8. Cambios a esta política</h2>
+      </div>
+      <p>
+        Podemos actualizar esta política periódicamente. Te notificaremos sobre cambios significativos a través de la app o por correo electrónico al menos 15 días antes de que entren en vigor. El uso continuado de Money Wise tras la actualización implica tu aceptación.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 9 -->
+    <section id="s9">
+      <div class="contact-card">
+        <div class="section-icon" style="margin: 0 auto 1rem; width:44px; height:44px; font-size:1.3rem;">✉️</div>
+        <h2>9. Contacto</h2>
+        <p>¿Preguntas sobre tu privacidad? Estamos para ayudarte.</p>
+        <a class="contact-link" href="mailto:aurom.labs@gmail.com">aurom.labs@gmail.com</a>
+        <p style="margin-top:1rem; font-size:.82rem; color: var(--text-muted);">
+          Aurom Labs · Montevideo, Uruguay
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>�
